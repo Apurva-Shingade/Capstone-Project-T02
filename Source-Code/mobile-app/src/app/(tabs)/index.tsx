@@ -1,6 +1,16 @@
-import { CloudRain, Droplets, Leaf, Power, Thermometer, Wifi } from 'lucide-react-native';
+import {
+  ChevronRight,
+  CloudRain,
+  Droplets,
+  Leaf,
+  Power,
+  ScanSearch,
+  Thermometer,
+  Wifi,
+} from 'lucide-react-native';
 import React, { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemeToggleButton } from '@/components/ThemeToggleButton';
@@ -24,6 +34,7 @@ const INITIAL_CHANNELS: IrrigationChannel[] = [
 ];
 
 export default function DashboardScreen() {
+  const router = useRouter();
   const { colors } = useTheme();
   const { user } = useAuth();
   const [channels, setChannels] = useState<IrrigationChannel[]>(INITIAL_CHANNELS);
@@ -130,6 +141,38 @@ export default function DashboardScreen() {
               </Text>
             </View>
           </View>
+
+          {/* AI Crop Disease Detector Entry Card */}
+          <Pressable
+            onPress={() => router.push('/(tabs)/disease-detector')}
+            accessibilityRole="button"
+            accessibilityLabel="Open AI Crop Disease Detector"
+            style={({ pressed }) => [
+              styles.toolCard,
+              {
+                backgroundColor: pressed ? colors.primarySubtle : colors.surface,
+                borderColor: colors.primaryBorder,
+              },
+            ]}>
+            <View style={styles.toolLeft}>
+              <View
+                style={[
+                  styles.toolIconBox,
+                  { backgroundColor: colors.primarySubtle, borderColor: colors.primaryBorder },
+                ]}>
+                <ScanSearch size={20} color={colors.primary} strokeWidth={2.2} />
+              </View>
+              <View style={styles.toolTextGroup}>
+                <Text style={[styles.toolTitle, { color: colors.textPrimary }]}>
+                  AI Crop Disease Detector
+                </Text>
+                <Text style={[styles.toolSubtitle, { color: colors.textSecondary }]}>
+                  Identify crop diseases with the help of Artificial Intelligence.
+                </Text>
+              </View>
+            </View>
+            <ChevronRight size={20} color={colors.primary} strokeWidth={2.2} />
+          </Pressable>
 
           {/* 4-Channel Control & Capacitive Soil Sensors */}
           <View style={styles.sectionHeaderRow}>
@@ -333,6 +376,41 @@ const styles = StyleSheet.create({
   metricHint: {
     fontSize: 12,
     fontWeight: '400',
+  },
+  toolCard: {
+    borderRadius: Radii.lg,
+    borderWidth: 1,
+    padding: Spacing.lg,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: Spacing.md,
+  },
+  toolLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.md,
+    flex: 1,
+  },
+  toolIconBox: {
+    width: 40,
+    height: 40,
+    borderRadius: Radii.md,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  toolTextGroup: {
+    flex: 1,
+    gap: 2,
+  },
+  toolTitle: {
+    fontSize: 15,
+    fontWeight: '700',
+  },
+  toolSubtitle: {
+    fontSize: 12,
+    lineHeight: 17,
   },
   channelList: {
     gap: Spacing.md,

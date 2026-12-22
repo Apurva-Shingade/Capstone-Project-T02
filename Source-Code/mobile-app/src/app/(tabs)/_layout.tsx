@@ -49,6 +49,13 @@ export default function TabsLayout() {
           ),
         }}
       />
+       <Tabs.Screen
+        name="disease-detector"
+        options={{
+          title: 'Disease Detector',
+          href: null,
+        }}
+      />
     </Tabs>
   );
 }
