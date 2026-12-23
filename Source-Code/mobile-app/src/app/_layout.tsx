@@ -5,6 +5,7 @@ import React, { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { AuthProvider, useAuth } from '@/context/AuthContext';
+import { FarmProvider } from '@/context/FarmContext';
 import { ThemeProvider, useTheme } from '@/context/ThemeContext';
 
 SplashScreen.preventAutoHideAsync().catch(() => {
@@ -46,7 +47,9 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <ThemeProvider>
         <AuthProvider>
-          <RootNavigator />
+          <FarmProvider>
+            <RootNavigator />
+          </FarmProvider>
         </AuthProvider>
       </ThemeProvider>
     </SafeAreaProvider>

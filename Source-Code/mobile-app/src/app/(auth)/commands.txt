@@ -1,0 +1,2 @@
+cd Source-Code\mobile-app
+npx expo start --clear

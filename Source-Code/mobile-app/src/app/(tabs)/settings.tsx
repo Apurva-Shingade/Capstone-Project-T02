@@ -1,6 +1,6 @@
 import { LogOut, MapPin, Moon, ShieldCheck, Sun, User } from 'lucide-react-native';
 import React from 'react';
-import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { MaxContentWidth, Radii, Spacing } from '@/constants/theme';
@@ -19,9 +19,11 @@ export default function SettingsScreen() {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}>
         <View style={styles.innerContainer}>
-          <Text style={[styles.pageTitle, { color: colors.textPrimary }]}>Settings</Text>
+          <Text style={[styles.pageTitle, { color: colors.textPrimary }]}>
+            Profile &amp; Settings
+          </Text>
 
-          {/* Appearance Card */}
+          {/* Single Day / Night Mode Button */}
           <Text style={[styles.sectionLabel, { color: colors.textSecondary }]}>APPEARANCE</Text>
           <View
             style={[
@@ -48,20 +50,34 @@ export default function SettingsScreen() {
                   )}
                 </View>
                 <View style={styles.textColumn}>
-                  <Text style={[styles.rowTitle, { color: colors.textPrimary }]}>Dark Mode</Text>
+                  <Text style={[styles.rowTitle, { color: colors.textPrimary }]}>
+                    {isDark ? 'Night Mode Active' : 'Day Mode Active'}
+                  </Text>
                   <Text style={[styles.rowSubtitle, { color: colors.textSecondary }]}>
-                    {isDark ? 'Deep black farm theme active' : 'High-contrast daylight theme'}
+                    {isDark ? 'Deep black farm theme' : 'High-contrast daylight theme'}
                   </Text>
                 </View>
               </View>
 
-              <Switch
-                value={isDark}
-                onValueChange={toggleTheme}
-                trackColor={{ false: colors.border, true: colors.primary }}
-                thumbColor={colors.onPrimary}
-                accessibilityLabel="Toggle Dark Mode"
-              />
+              <Pressable
+                onPress={toggleTheme}
+                accessibilityRole="button"
+                accessibilityLabel={isDark ? 'Switch to Day Mode' : 'Switch to Night Mode'}
+                style={({ pressed }) => [
+                  styles.themeModeButton,
+                  {
+                    backgroundColor: pressed ? colors.primaryActive : colors.primary,
+                  },
+                ]}>
+                {isDark ? (
+                  <Sun size={15} color={colors.onPrimary} strokeWidth={2.2} />
+                ) : (
+                  <Moon size={15} color={colors.onPrimary} strokeWidth={2.2} />
+                )}
+                <Text style={[styles.themeModeButtonText, { color: colors.onPrimary }]}>
+                  {isDark ? 'Day Mode' : 'Night Mode'}
+                </Text>
+              </Pressable>
             </View>
           </View>
 
@@ -190,6 +206,18 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  themeModeButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 14,
+    paddingVertical: 9,
+    borderRadius: Radii.full,
+  },
+  themeModeButtonText: {
+    fontSize: 13,
+    fontWeight: '700',
   },
   infoRow: {
     flexDirection: 'row',
